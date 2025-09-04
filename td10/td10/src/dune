@@ -1,0 +1,17 @@
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A -w -39 -w -32))))
+
+(library
+ (public_name td10)
+ (modules monad exception parsing regexp expr nondet select)
+ (inline_tests
+  (flags (-verbose)))
+ (preprocess
+  (pps ppx_inline_test)))
+
+(executable
+ (public_name puzzle)
+ (modules puzzle)
+ (libraries td10))

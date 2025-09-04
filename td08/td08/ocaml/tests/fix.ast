@@ -1,0 +1,9 @@
+let z = fun f -> (fun x -> f (fun v -> x x v)) (fun x -> f (fun v -> x x v))
+
+let open_fact = fix of f -> fun n -> if n = 0 then 1 else n * (z of (n - 1))
+
+let fact = z open_fact
+
+let _ = print (fact 0)
+let _ = print "\n"
+let _ = print (fact 3)

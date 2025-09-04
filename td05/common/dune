@@ -1,0 +1,4 @@
+(library
+ (name onotty)
+ (modules onotty)
+ (libraries notty notty.lwt))

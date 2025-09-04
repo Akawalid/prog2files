@@ -1,0 +1,71 @@
+let prec = 1000000
+let iter = 10
+
+let diverges = fun fx -> fun fy ->
+  let out = fun x -> fun y ->
+    x*x + y*y >= prec*prec*4
+  in
+  let aux = fix aux i -> fun xi -> fun yi ->
+    if out xi yi || i < 0 then i
+    else aux (i-1) (fx xi yi) (fy xi yi)
+  in
+  aux iter 0 0
+
+let lx = -2000000
+let hx = 1000000
+let ly = -1500000
+let hy = 1500000
+
+let dx = 25000
+let dy = 50000
+
+let line = fun fx -> fun fy -> fun y ->
+  let aux = fix loopx x ->
+    if x > hx then ()
+    else
+      let dv = diverges (fx x y) (fy x y) in
+      let c = if dv < 0 then "#" else if dv <= iter - 5 then "." else " " in
+      let _ = print c in
+      loopx (x + dx)
+  in
+  aux lx
+
+let draw = fun fx -> fun fy ->
+  let aux = fix loopy y ->
+    if y > hy then ()
+    else
+      let _ = line fx fy y in
+      let _ = print "\n" in
+      loopy (y + dy)
+  in
+  aux ly
+
+let fx = fun x -> fun y -> fun xi -> fun yi -> (xi*xi-yi*yi)/prec + x
+let fy = fun x -> fun y -> fun xi -> fun yi -> 2*xi*yi/prec + y
+let _ = draw fx fy
+
+let complex_pow = fun n -> fun x -> fun y -> fun xy ->
+  let aux = fix loop n -> fun accx -> fun accy ->
+    if n = 0 then accx
+    else
+      let newx = (accx * x - accy * y) / prec in
+      let newy = (accx * y + accy * x) / prec in
+      loop (n-1) newx newy
+  in
+  if xy then aux n prec 0 else aux n 0 (-prec)
+
+let draw_pows = fun n ->
+  let aux = fix loop i ->
+    if i > n then ()
+    else
+      let fx = fun x -> fun y -> fun xi -> fun yi -> complex_pow i xi yi true + x in
+      let fy = fun x -> fun y -> fun xi -> fun yi -> complex_pow i xi yi false + y in
+      let _ = print "======================================================================  " in
+      let _ = print i in
+      let _ = print "  ======================================================================\n" in
+      let _ = draw fx fy in
+      loop (i+1)
+  in
+  aux 2
+
+let _ = draw_pows 10

@@ -1,0 +1,4 @@
+let map = fun f -> (fun a -> f a) 
+
+let _ =
+  print (map (fun x -> 3 + x) 7)

@@ -1,0 +1,12 @@
+let succ = fun n ->
+  (fun f -> fun x -> f (n f x))
+
+let zero = fun f -> fun x -> x
+
+let one = succ zero
+
+let add = fun x -> x + 1
+
+let _ = print (zero add 0)
+
+let _ = print (one add 0)

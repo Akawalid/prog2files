@@ -1,0 +1,14 @@
+(executable
+ (name bench)
+ (modules bench)
+ (libraries persistance))
+
+(executable
+ (name nqueens)
+ (modules nqueens)
+ (libraries persistance))
+
+(executable
+ (name test)
+ (modules test)
+ (libraries persistance))

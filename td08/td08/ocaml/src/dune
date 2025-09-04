@@ -1,0 +1,33 @@
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A))))
+
+(library
+ (name closure_conversion)
+ (modules ast closure_conv interp parser lexer)
+ (libraries ppx_deriving)
+ (preprocess
+  (pps ppx_deriving.show)))
+
+(executable
+ (name main)
+ (public_name main)
+ (modules main)
+ (libraries ppx_deriving closure_conversion)
+ (preprocess
+  (pps ppx_deriving.show)))
+
+(executable
+ (name testing)
+ (public_name testing)
+ (modules testing)
+ (libraries ppx_deriving closure_conversion)
+ (preprocess
+  (pps ppx_deriving.show)))
+
+(ocamllex
+ (modules lexer))
+
+(menhir
+ (modules parser))

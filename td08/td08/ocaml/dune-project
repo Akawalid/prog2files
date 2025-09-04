@@ -1,0 +1,14 @@
+(lang dune 3.8)
+
+(using menhir 2.0)
+
+(name td08)
+
+(package
+ (name td08)
+ (synopsis "Closure conversion")
+ (depends
+  (ocaml
+   (>= 4.14.0))
+  dune
+  ppx_deriving))

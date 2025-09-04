@@ -1,0 +1,23 @@
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A))))
+
+(library
+ (name partie1)
+ (modules partie1)
+ (inline_tests)
+ (preprocess
+  (pps ppx_inline_test)))
+
+(library
+ (name partie2)
+ (modules partie2)
+ (inline_tests)
+ (preprocess
+  (pps ppx_inline_test)))
+
+(executable
+ (name partie3)
+ (modules partie3)
+ (libraries notty onotty))

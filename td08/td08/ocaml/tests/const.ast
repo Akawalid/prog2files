@@ -1,0 +1,4 @@
+let const = fun n ->
+    (fun x -> n)
+
+let _ = print ((const 3) 5)

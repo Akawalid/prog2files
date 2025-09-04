@@ -1,0 +1,6 @@
+let is_five = fun a ->
+  let equal = fun b -> a = b in
+  equal 5
+
+let _ = print (is_five 3)
+let _ = print (is_five 5)

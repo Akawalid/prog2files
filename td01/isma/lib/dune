@@ -1,0 +1,4 @@
+(library
+ (name persistance)
+ (flags
+  (:standard -warn-error -A)))

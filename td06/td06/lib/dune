@@ -1,0 +1,12 @@
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A -w -39 -w -32))))
+
+(library
+ (name td07)
+ (modules partie1 partie2 partie3)
+ (inline_tests
+  (flags (-verbose)))
+ (preprocess
+  (pps ppx_inline_test)))

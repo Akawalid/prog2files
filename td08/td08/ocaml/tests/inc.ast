@@ -1,0 +1,6 @@
+let inc2 = fun n ->
+  let inc = fun n -> n + 1 in
+  inc (inc n)
+
+let _ =
+  print (inc2 3)
